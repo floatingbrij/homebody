@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homebody: a home server without the terminal</title>
+<meta name="description" content="Homebody sets up a home server for films, photos, music, smart home and private AI. You answer a few questions and it installs the apps.">
+<meta property="og:title" content="Homebody">
+<meta property="og:description" content="A home server for people who have never opened a terminal.">
+<meta property="og:url" content="https://homebody.floatingbrij.com/">
+<link rel="canonical" href="https://homebody.floatingbrij.com/">
+<meta name="theme-color" content="#0f2a3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3L31 16H27V29H5V16H1Z' fill='%23c2553c'/%3E%3Crect x='11' y='15' width='10' height='10' fill='%23ffc94d'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/park-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#costs">Skip the house</a>
+<header class="scene-wrap">
+  <div class="dawn" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
+  <div class="hero">
+    <div class="say">
+      <h1>Homebody</h1>
+      <p class="lead">A home server for people who have never opened a terminal.</p>
+      <p>Answer a few plain questions, and it installs apps for your films, photos, music, smart home and AI on a computer you already own.</p>
+      <p class="hint" id="hint">Press a room to see what goes in it.</p>
+    </div>
+    <div class="house" id="house"></div>
+    <section class="note" id="note" aria-live="polite" aria-label="About this room"><noscript><h2>17 apps in seven rooms</h2><p>Films, photos, music, private AI, smart home, monitoring and library tools.</p></noscript></section>
+  </div>
+</header>
+<main class="ground">
+  <section id="costs">
+    <h2>What it replaces, and what that costs</h2>
+    <p class="under">These are the apps Homebody suggests first. Each one is free, and each has a drawback you should know about.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table>
+      <thead><tr><th scope="col">If you use</th><th scope="col">You could run</th><th scope="col">The catch</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Netflix</th><td><b>Jellyfin</b>, with your own films</td><td>Some TVs have no Jellyfin app.</td></tr>
+        <tr><th scope="row">Google Photos</th><td><b>Immich</b>, which backs up your phone</td><td>If the computer breaks, its photos are gone. Keep a second copy.</td></tr>
+        <tr><th scope="row">Spotify</th><td><b>Navidrome</b>, with music you own</td><td>Some of the phone apps for it cost a few dollars.</td></tr>
+        <tr><th scope="row">ChatGPT</th><td><b>Open WebUI</b>, which keeps chats at home</td><td>The models are less clever, and slow without a good graphics card.</td></tr>
+        <tr><th scope="row">An app per gadget</th><td><b>Home Assistant</b>, for all of them</td><td>Expect to spend an evening getting to know it.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>How setup goes</h2>
+    <ol class="steps">
+      <li><h3>Say what you want</h3><p>Pick films, photos, music, AI or smart home. Homebody asks where you'll use them and compares the options, including the paid ones.</p></li>
+      <li><h3>Let it install</h3><p>It downloads the apps and starts them. On Windows it can also set up Docker, the free tool that runs them.</p></li>
+      <li><h3>Follow the last steps</h3><p>It tells you what to press inside each app, one step at a time, until the first film plays or the first photo is backed up.</p></li>
+    </ol>
+    <p class="after">Homebody writes a standard Docker Compose file. If you remove Homebody, your apps keep working.</p>
+  </section>
+  <section class="now">
+    <div><h2>Where it is now</h2><p class="under">Version 0.1, still in development. There is no public download yet.</p></div>
+    <dl>
+      <div><dt>Linux</dt><dd>All 17 apps install on a fresh machine in the automatic tests.</dd></div>
+      <div><dt>Windows</dt><dd>Jellyfin, Open WebUI and qBittorrent have been installed on a real PC.</dd></div>
+      <div><dt>Mac</dt><dd>Installing apps is untested.</dd></div>
+    </dl>
+  </section>
+  <footer><p>Made by <a href="https://floatingbrij.com">Brijesharun Gurumurthy</a>, who runs the same apps at home.</p><a class="mail" href="mailto:brijesharun@gmail.com?subject=Homebody">Email me about Homebody</a></footer>
+</main>
+</body>
+</html>
