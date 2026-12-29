@@ -3,10 +3,10 @@ import { Spring, calm, centre, onArrive, play, rubber, toss } from './motion.js'
 
 // The first app is the one Homebody suggests. The rest stay folded away until asked for.
 const rooms = [
-  { id: 'control', name: 'Attic', title: 'Know when something stops', text: 'These watch the other apps. You can skip them on day one.', apps: [['Uptime Kuma', 'alerts you when an app stops'], ['Dozzle', 'shows what each app is logging']] },
+  { id: 'control', name: 'Attic', title: 'One address, and a way in', text: 'Puts all your apps on one page, lets your own phone in from anywhere, and warns you when something stops.', apps: [['nginx', 'one page that lists every app'], ['Tailscale', 'a private way in when you are out'], ['Uptime Kuma', 'alerts you when an app stops'], ['Dozzle', 'shows what each app is logging']] },
   { id: 'music', name: 'Music', title: 'Your music, on any phone', text: 'Like Spotify, but with music files you own.', apps: [['Navidrome', 'streams your collection']] },
   { id: 'cinema', name: 'Cinema', title: 'Your films, on any screen', text: 'Turns a folder of films into something like Netflix. You pick one player.', apps: [['Jellyfin', 'free, every feature included'], ['Plex', 'polished, free on home Wi-Fi'], ['Emby', 'tidy, but many parts are paid'], ['Seerr', 'lets family request films']] },
-  { id: 'gallery', name: 'Gallery', title: 'Phone photos, kept at home', text: 'Your phone copies its photos here, so you don\'t rent space for them.', apps: [['Immich', 'backs up and finds people in photos']] },
+  { id: 'gallery', name: 'Gallery', title: 'Phone photos, kept at home', text: 'Your phone copies its photos here, so you don\'t rent space for them. On a Windows PC we set up from scratch, phones can\'t connect over Wi-Fi yet. We are fixing that first.', apps: [['Immich', 'backs up and finds people in photos']] },
   { id: 'study', name: 'Study', title: 'An AI that stays home', text: 'It runs on your computer. Nothing you type leaves the house.', apps: [['Open WebUI', 'a chat window for local AI models']] },
   { id: 'hall', name: 'Hallway', title: 'One app for every gadget', text: 'Lights, plugs, heating and cameras from different brands, together.', apps: [['Home Assistant', 'controls your devices'], ['ESPHome', 'programs ESP32 devices']] },
   { id: 'workshop', name: 'Basement', title: 'For big collections', text: 'Library tools that sort films, shows and music by themselves. If you\'re not sure, you don\'t need them.', apps: [['Radarr', 'organises films'], ['Sonarr', 'organises TV shows'], ['Lidarr', 'organises music'], ['Bazarr', 'finds subtitles'], ['Prowlarr', 'manages search sources'], ['qBittorrent', 'downloads torrents']] },
@@ -31,7 +31,7 @@ function tellLights() {
   document.body.classList.toggle('all-lit', all);
   cord.setAttribute('aria-pressed', all);
   cord.setAttribute('aria-label', all ? 'Turn every light off' : 'Turn every light on');
-  hint.textContent = all ? 'Every light is on. That\'s all 17 apps.' : `${dark} ${dark === 1 ? 'room' : 'rooms'} still dark.`;
+  hint.textContent = all ? 'Every light is on. That\'s all 19 apps.' : `${dark} ${dark === 1 ? 'room' : 'rooms'} still dark.`;
 }
 
 /* ---- The card opens out of the room that was pressed. ---- */
@@ -109,9 +109,7 @@ for (const room of rooms) {
 }
 
 /* ---- Below ground ---- */
-const steps = document.querySelector('.steps');
-steps.classList.add('waiting');
-onArrive(steps, () => { steps.classList.remove('waiting'); [...steps.children].forEach((n, i) => play(n, [{ opacity: 0, translate: '-18px 0' }, { opacity: 1, translate: '0 0' }], { duration: 380, delay: i * 90, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' })); }, 0.25);
+for (const row of document.querySelectorAll('[data-room]')) row.querySelector('.peek').append(drawRoom(row.dataset.room));
 onArrive(document.querySelector('.last'), () => document.querySelector('.last').classList.add('lit'), 0.5);
 
-setTimeout(() => { if (!current) open(rooms[2]); }, 250);
+setTimeout(() => { if (!current) open(rooms.find((r) => r.id === 'gallery')); }, 250);

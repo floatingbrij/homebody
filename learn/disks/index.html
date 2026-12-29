@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Disks and second copies | Learn home servers with Homebody</title>
+<meta name="description" content="The lesson to read twice.">
+<meta property="og:title" content="Disks and second copies | Learn home servers with Homebody">
+<meta property="og:description" content="The lesson to read twice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://homebody.floatingbrij.com/learn/disks/">
+<meta property="og:image" content="https://homebody.floatingbrij.com/brand/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://homebody.floatingbrij.com/learn/disks/">
+<meta name="theme-color" content="#10273b">
+<link rel="icon" href="/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/icon-180.png">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/lesson.js"></script>
+<script type="module" src="/drill.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="bar" aria-label="Main"><a class="home" href="/"><span class="logo"><svg viewBox="8 4 50 56" aria-hidden="true"><path d="M8 4H21V20.5L35 9L58 28V60H8Z" fill="currentColor"/><path class="door" d="M23 60V43A10 10 0 0 1 43 43V60Z" fill="#ffc23d"/></svg><span aria-hidden="true">omebody</span><span class="sr">Homebody</span></span></a><div class="links"><a href="/learn/">Learn</a><a href="/#open">What it installs</a><a href="/#how">What works</a><a href="/docs/">Docs</a></div><a class="cta small" href="mailto:brijesharun@gmail.com?subject=Homebody%20early%20access">Get early access</a><details class="menu" onclick="if(event.target.closest('a'))this.open=false"><summary>Menu</summary><div><a href="/learn/">Learn</a><a href="/#open">What it installs</a><a href="/#how">What works</a><a href="/docs/">Docs</a><a class="cta" href="mailto:brijesharun@gmail.com?subject=Homebody%20early%20access">Get early access</a></div></details></nav>
+<main id="main" class="article lesson"><header><p class="which">Lesson 3 of 8</p><h1>Disks and second copies</h1><p class="lead">Every disk fails one day. A home server is only safe when losing any one thing loses nothing.</p></header><div class="cols"><nav aria-label="Lessons"><ol><li><a href="/learn/"><b>1</b>What a home server is</a></li><li><a href="/learn/computer/"><b>2</b>Pick the computer</a></li><li><a href="/learn/disks/" aria-current=page><b>3</b>Disks and second copies</a></li><li><a href="/learn/apps/"><b>4</b>How apps are installed</a></li><li><a href="/learn/choose/"><b>5</b>Choose your first services</a></li><li><a href="/learn/network/"><b>6</b>Addresses, nginx and Tailscale</a></li><li><a href="/learn/tv/"><b>7</b>Put it on your TV and phone</a></li><li><a href="/learn/fix/"><b>8</b>When something breaks</a></li></ol></nav><div class="text"><section id="three"><h2>The 3-2-1 habit</h2><p>Keep <b>three</b> copies of anything you would cry over, on <b>two</b> different devices, with <b>one</b> of them in another building. Your server is one copy. A USB drive in a drawer is the second. A drive at your sister's house, or a cloud service, is the third.</p></section><section id="raid"><h2>RAID is not a copy</h2><p>RAID joins disks so the server keeps running when one dies. It does not help when you delete a folder by mistake, when a virus gets in, or when the box is stolen. It saves you an evening. It doesn't save your photos.</p></section><section id="hand"><h2>Make a copy by hand</h2><p>Plug in a second drive and copy the folder. These commands add new files and never delete old ones.</p><div class="cmd"><span>Windows</span><pre tabindex="0"><code>robocopy &quot;D:\Media&quot; &quot;E:\Copy of Media&quot; /E</code></pre></div><div class="cmd"><span>Mac or Linux</span><pre tabindex="0"><code>rsync -av /home/you/media/ /mnt/usb/media/</code></pre></div><p>If you use Immich, its <code>photos</code> folder also holds a daily copy of its database, in <code>backups</code>. You need both: the database remembers albums and names, and the files are the pictures. Immich explains <a href="https://docs.immich.app/administration/backup-and-restore">how to put them back</a>.</p></section><section id="test"><h2>Then test it</h2><p>Pick five photos at random and open them from the copy, on another computer. A copy nobody has opened is only a hope.</p></section></div></div>
+<section class="drill" id="drill">
+  <div class="drill-head"><h2>Now try losing everything</h2>
+    <div><p>The day you need a backup is the worst day to find out it never worked. We are building a fire drill: every month the app will practise losing your photos, bring the copy back beside the originals, and count what returned.</p>
+    <p class="status"><b>Not ready yet.</b> Version 0.1 makes no copies for you, so use the commands above for now.</p></div></div>
+  <div id="drill-scene" data-state="ready"><div id="wall" aria-hidden="true"></div>
+    <div class="shelf" aria-hidden="true">
+      <svg id="pc" viewBox="0 0 120 92"><rect x="8" y="4" width="104" height="66" rx="6" fill="#1b2530"/><rect class="screen" x="15" y="11" width="90" height="52" rx="2"/><path class="face" d="M46 30v6M74 30v6M46 48q14 9 28 0" fill="none" stroke="#10273b" stroke-width="4" stroke-linecap="round"/><path class="crack" d="M22 13l22 20-9 8 25 20M44 33l24-20M60 48l40-7" fill="none" stroke="#7d93a3" stroke-width="2.500"/><path d="M50 70h20l5 18H45z" fill="#1b2530"/></svg>
+      <svg id="box" viewBox="0 0 150 92"><path d="M10 34H140V90H10Z" fill="#c99a62"/><path d="M4 20H146V38H4Z" fill="#d8b27d"/><path d="M44 50H106V74H44Z" fill="#fff8e6"/><path d="M52 58h46M58 66h34" stroke="#8a7a60" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+  <div class="controls"><fieldset><legend class="sr">How many copies</legend><div class="pick"><label><input type="radio" name="copies" value="two" checked><span>With a second copy</span></label><label><input type="radio" name="copies" value="one"><span>Without one</span></label></div></fieldset>
+    <button type="button" class="cta" id="break" data-press>Break the computer</button><p id="drill-says" role="status"></p></div>
+</section>
+<section class="next"><p>Next, lesson 4</p><a href="/learn/apps/">How apps are installed</a><p>Containers, images, ports and volumes in ten minutes.</p></section></main>
+<footer id="end"><div class="foot"><a class="home" href="/"><span class="logo"><svg viewBox="8 4 50 56" aria-hidden="true"><path d="M8 4H21V20.5L35 9L58 28V60H8Z" fill="currentColor"/><path class="door" d="M23 60V43A10 10 0 0 1 43 43V60Z" fill="#ffc23d"/></svg><span aria-hidden="true">omebody</span><span class="sr">Homebody</span></span></a><div class="links"><a href="/docs/">Docs</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:brijesharun@gmail.com?subject=Homebody">Contact</a></div><p>We are independent. The apps you install belong to their own projects, and their names are trademarks of their owners. None of them makes, sponsors or endorses our app.</p><p>© 2026 Brijesharun Gurumurthy</p></div></footer>
+</body>
+</html>

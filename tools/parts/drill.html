@@ -1,0 +1,13 @@
+<section class="drill" id="drill">
+  <div class="drill-head"><h2>Now try losing everything</h2>
+    <div><p>The day you need a backup is the worst day to find out it never worked. We are building a fire drill: every month the app will practise losing your photos, bring the copy back beside the originals, and count what returned.</p>
+    <p class="status"><b>Not ready yet.</b> Version 0.1 makes no copies for you, so use the commands above for now.</p></div></div>
+  <div id="drill-scene" data-state="ready"><div id="wall" aria-hidden="true"></div>
+    <div class="shelf" aria-hidden="true">
+      <svg id="pc" viewBox="0 0 120 92"><rect x="8" y="4" width="104" height="66" rx="6" fill="#1b2530"/><rect class="screen" x="15" y="11" width="90" height="52" rx="2"/><path class="face" d="M46 30v6M74 30v6M46 48q14 9 28 0" fill="none" stroke="#10273b" stroke-width="4" stroke-linecap="round"/><path class="crack" d="M22 13l22 20-9 8 25 20M44 33l24-20M60 48l40-7" fill="none" stroke="#7d93a3" stroke-width="2.500"/><path d="M50 70h20l5 18H45z" fill="#1b2530"/></svg>
+      <svg id="box" viewBox="0 0 150 92"><path d="M10 34H140V90H10Z" fill="#c99a62"/><path d="M4 20H146V38H4Z" fill="#d8b27d"/><path d="M44 50H106V74H44Z" fill="#fff8e6"/><path d="M52 58h46M58 66h34" stroke="#8a7a60" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+  <div class="controls"><fieldset><legend class="sr">How many copies</legend><div class="pick"><label><input type="radio" name="copies" value="two" checked><span>With a second copy</span></label><label><input type="radio" name="copies" value="one"><span>Without one</span></label></div></fieldset>
+    <button type="button" class="cta" id="break" data-press>Break the computer</button><p id="drill-says" role="status"></p></div>
+</section>

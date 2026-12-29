@@ -2,6 +2,15 @@
 
 The website for Homebody, a home server for people who have never opened a terminal. Plain HTML, CSS and JavaScript with no build step. Any static file server will run it, for example `python3 -m http.server`.
 
+## What each part is for
+
+- **The house** (`app.js`, `house.js`): what the product can do, room by room.
+- **Should you even do this?** (`worth.js`): a sum that can tell people not to bother. Prices and watts are starting points in one table at the top of the file.
+- **The fire drill** (`drill.js`, `pictures.js`): an illustration of a feature that is not built yet. The page says so. Remove "Not ready yet" only when the app really does it.
+- **What works today**: keep both lists true with every release.
+
+The pages are now edited by hand. The old generator (`brand/build.py`, outside this repository) would overwrite them.
+
 ## How it moves, and why
 
 Things people touch run on springs (`motion.js`), so they can be interrupted at any moment. Text and layout never bounce. Visitors who ask for less motion get the same page without it.
@@ -29,3 +38,6 @@ Things people touch run on springs (`motion.js`), so they can be interrupted at 
 | Peak-end rule | A fully lit house is the high point, and a door that lights up ends the page |
 
 Bricolage Grotesque is in `fonts/` under the SIL Open Font License. The logo is the letter h drawn as a house: the stem is the chimney and the arch is a lit front door. Files are in `brand/`.
+
+## Lessons
+The eight lessons are written in `tools/build.py`. Run `python3 tools/build.py` after changing them, or the menu, which it copies to every page. Edit the results in `learn/` only through it. Their larger parts (the sum, the fire drill and the comparison) are in `tools/parts/`. `stack.js` comes from the app: run `node tools/site-data.mjs <this folder>/stack.js` in homebody-app.

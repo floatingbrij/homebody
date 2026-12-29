@@ -1,0 +1,21 @@
+<section class="day worth" id="worth">
+  <div class="ask">
+    <h2>Should you even do this?</h2>
+    <p class="under">Four questions. Sometimes the answer is no.</p>
+    <form id="sums">
+      <div class="q"><div class="top"><label for="pay">What could you stop paying for?</label><output id="pay-now" for="pay"></output></div>
+        <input type="range" id="pay" name="pay" min="0" max="60" value="10">
+        <p class="fine">Photo storage, music, films. Count only what you would really cancel.</p></div>
+      <fieldset class="q"><legend>Which computer would you use?</legend><div class="pick"><label><input type="radio" name="computer" value="on" checked><span>One that's always on</span></label><label><input type="radio" name="computer" value="laptop"><span>An old laptop</span></label><label><input type="radio" name="computer" value="desktop"><span>An old desktop</span></label></div></fieldset>
+      <fieldset class="q"><legend>Do you have a second drive for copies?</legend><div class="pick"><label><input type="radio" name="drive" value="buy" checked><span>I'd buy one</span></label><label><input type="radio" name="drive" value="have"><span>I have one</span></label></div></fieldset>
+      <fieldset class="q"><legend>If it stops one evening, who looks at it?</legend><div class="pick"><label><input type="radio" name="fixer" value="me" checked><span>I will</span></label><label><input type="radio" name="fixer" value="nobody"><span>Nobody, really</span></label></div></fieldset>
+      <details class="numbers"><summary>Use your own prices</summary><div class="grid">
+        <label>Currency<select name="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>INR</option></select></label>
+        <label>Electricity, per kWh<input type="number" name="rate" min="0" step="any" inputmode="decimal"></label>
+        <label id="price-row">Second drive<input type="number" name="price" min="0" step="any" inputmode="decimal"></label></div></details>
+    </form>
+  </div>
+  <div class="answer"><div aria-live="polite"><h3 id="verdict">Turn on JavaScript to see the sum</h3><p id="why"></p></div><dl id="slip"></dl>
+    <p class="fine">Our estimate: an always-on computer uses about 5 watts more, a laptop 12 and a desktop 50. Our own app is free.</p>
+    <a class="textlink" id="worth-mail" href="mailto:brijesharun@gmail.com?subject=Homebody%20early%20access">Ask for early access with this answer</a></div>
+</section>

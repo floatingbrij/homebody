@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How apps are installed | Learn home servers with Homebody</title>
+<meta name="description" content="Containers, images, ports and volumes in ten minutes.">
+<meta property="og:title" content="How apps are installed | Learn home servers with Homebody">
+<meta property="og:description" content="Containers, images, ports and volumes in ten minutes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://homebody.floatingbrij.com/learn/apps/">
+<meta property="og:image" content="https://homebody.floatingbrij.com/brand/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://homebody.floatingbrij.com/learn/apps/">
+<meta name="theme-color" content="#10273b">
+<link rel="icon" href="/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/icon-180.png">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/lesson.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="bar" aria-label="Main"><a class="home" href="/"><span class="logo"><svg viewBox="8 4 50 56" aria-hidden="true"><path d="M8 4H21V20.5L35 9L58 28V60H8Z" fill="currentColor"/><path class="door" d="M23 60V43A10 10 0 0 1 43 43V60Z" fill="#ffc23d"/></svg><span aria-hidden="true">omebody</span><span class="sr">Homebody</span></span></a><div class="links"><a href="/learn/">Learn</a><a href="/#open">What it installs</a><a href="/#how">What works</a><a href="/docs/">Docs</a></div><a class="cta small" href="mailto:brijesharun@gmail.com?subject=Homebody%20early%20access">Get early access</a><details class="menu" onclick="if(event.target.closest('a'))this.open=false"><summary>Menu</summary><div><a href="/learn/">Learn</a><a href="/#open">What it installs</a><a href="/#how">What works</a><a href="/docs/">Docs</a><a class="cta" href="mailto:brijesharun@gmail.com?subject=Homebody%20early%20access">Get early access</a></div></details></nav>
+<main id="main" class="article lesson"><header><p class="which">Lesson 4 of 8</p><h1>How apps are installed</h1><p class="lead">Nearly every home server app is installed with Docker. Four words explain most of it.</p></header><div class="cols"><nav aria-label="Lessons"><ol><li><a href="/learn/"><b>1</b>What a home server is</a></li><li><a href="/learn/computer/"><b>2</b>Pick the computer</a></li><li><a href="/learn/disks/"><b>3</b>Disks and second copies</a></li><li><a href="/learn/apps/" aria-current=page><b>4</b>How apps are installed</a></li><li><a href="/learn/choose/"><b>5</b>Choose your first services</a></li><li><a href="/learn/network/"><b>6</b>Addresses, nginx and Tailscale</a></li><li><a href="/learn/tv/"><b>7</b>Put it on your TV and phone</a></li><li><a href="/learn/fix/"><b>8</b>When something breaks</a></li></ol></nav><div class="text"><section id="words"><h2>Four words</h2><dl class="words"><div><dt>Image</dt><dd>The app as a download, with everything it needs packed inside.</dd></div><div><dt>Container</dt><dd>That app running. It is kept apart from the rest of your computer and only sees what you hand it.</dd></div><div><dt>Port</dt><dd>A numbered door. Jellyfin uses 8096, so you visit it at your server's address, then <code>:8096</code>.</dd></div><div><dt>Volume</dt><dd>A folder that stays when the container is replaced. Without one, an update would forget everything.</dd></div></dl></section><section id="try"><h2>Try one now</h2><p>With <a href="https://docs.docker.com/get-started/get-docker/">Docker</a> installed, open a terminal and type:</p><div class="cmd"><pre tabindex="0"><code>docker run -d --name hello -p 127.0.0.1:8080:80 nginx:stable-alpine</code></pre></div><p>Open <code>http://localhost:8080</code>. You are running a web server. Here is what you asked for:</p><ul><li><code>-d</code> keeps it running in the background.</li><li><code>--name hello</code> gives it a name you can remember.</li><li><code>-p 127.0.0.1:8080:80</code> joins door 8080 on your computer to door 80 in the container. <code>127.0.0.1</code> means only this computer may knock.</li><li><code>nginx:stable-alpine</code> is the image to download.</li></ul><p class="cmd-say">Then throw it away. Nothing is left behind except the download:</p><div class="cmd"><pre tabindex="0"><code>docker rm -f hello</code></pre></div></section><section id="compose"><h2>Write it down in a file</h2><p>Typing that for ten apps gets old. A <b>Compose file</b> lists them all, so one command starts everything. This is a complete one for Jellyfin:</p><div class="cmd"><span>compose.yaml</span><pre tabindex="0"><code>services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    restart: unless-stopped  # start again after a crash
+    ports:
+      - &quot;8096:8096&quot;          # open to your home network
+    volumes:
+      # its settings, kept by Docker
+      - jellyfin-config:/config
+      # your films. ro means it can only read them
+      - /home/you/media:/data:ro
+
+volumes:
+  jellyfin-config:</code></pre></div><p class="cmd-say">Save it, then in the same folder type:</p><div class="cmd"><pre tabindex="0"><code>docker compose up -d</code></pre></div></section><section id="five"><h2>Five commands that cover most days</h2><div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="plain"><thead><tr><th scope="col">Type this</th><th scope="col">To</th></tr></thead><tbody><tr><th scope="row"><code>docker ps</code></th><td data-label="To">See what is running</td></tr><tr><th scope="row"><code>docker logs --tail 50 name</code></th><td data-label="To">Read what an app is saying</td></tr><tr><th scope="row"><code>docker restart name</code></th><td data-label="To">Turn it off and on again</td></tr><tr><th scope="row"><code>docker compose pull</code></th><td data-label="To">Download newer versions</td></tr><tr><th scope="row"><code>docker compose up -d</code></th><td data-label="To">Start what the file describes, or apply a change</td></tr></tbody></table></div></section><section id="app"><div class="wedo"><h3>What the app does for you</h3><p>It writes this same kind of file and runs that same command. Press <b>What it does</b> before installing to read the file, with every download, folder and door listed in plain words. <a href="/#open">See that here for all 19 apps</a>.</p></div></section></div></div>
+<section class="next"><p>Next, lesson 5</p><a href="/learn/choose/">Choose your first services</a><p>Tick what you want, and we'll suggest a set.</p></section></main>
+<footer id="end"><div class="foot"><a class="home" href="/"><span class="logo"><svg viewBox="8 4 50 56" aria-hidden="true"><path d="M8 4H21V20.5L35 9L58 28V60H8Z" fill="currentColor"/><path class="door" d="M23 60V43A10 10 0 0 1 43 43V60Z" fill="#ffc23d"/></svg><span aria-hidden="true">omebody</span><span class="sr">Homebody</span></span></a><div class="links"><a href="/docs/">Docs</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:brijesharun@gmail.com?subject=Homebody">Contact</a></div><p>We are independent. The apps you install belong to their own projects, and their names are trademarks of their owners. None of them makes, sponsors or endorses our app.</p><p>© 2026 Brijesharun Gurumurthy</p></div></footer>
+</body>
+</html>
