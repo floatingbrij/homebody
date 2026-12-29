@@ -1,7 +1,7 @@
 @font-face { font-family: Bricolage; src: url(/fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 /* Homebody: a house in the evening. Night blue outside, brick walls, and yellow only where a light is on. */
 :root { --quick: 120ms; --mid: 260ms; --slow: 1600ms; --glide: cubic-bezier(.65,0,.35,1); --night: #10273b; --plaster: #f1e3c6; --lamp: #ffc23d; --brick: #b5432a; --grass: #1f6b50;
-  --brand: #10273b; --deep: #0a1a28; --ink: #14212b; --soft: #43535f; --line: #c3d3dc; --signal: #ffc23d; --signal-deep: #a9760f; --pick: #b5432a; --pick-ink: #fff; --pick-line: #cb6a53; --round: 8px; --track: -.022em; --logo-track: -.03em; --mark: .87em; --side: clamp(22px, 6vw, 100px);
+  --brand: #10273b; --deep: #0a1a28; --ink: #14212b; --soft: #43535f; --line: #c3d3dc; --signal: #ffc23d; --signal-deep: #a9760f; --pick: #b5432a; --pick-ink: #fff; --pick-line: #cb6a53; --round: 8px; --track: -.022em; --logo-track: -.03em; --mark: .87em; --side: max(clamp(22px, 6vw, 100px), env(safe-area-inset-left), env(safe-area-inset-right));
   font: 400 1.125rem/1.55 Bricolage, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #e6eff4; }
 /* ---- Shared by both brands: logo, bar, buttons, tables, questions, articles, footer. Each brand sets the variables. ---- */
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; } html { scroll-padding-top: 90px; }
@@ -23,8 +23,16 @@ footer { background: var(--deep); color: #fff; padding: 48px var(--side); } .foo
 .article > header { background: var(--brand); color: #fff; padding: clamp(40px, 6vw, 84px) var(--side) clamp(44px, 6vw, 80px); display: grid; gap: 18px; } .article h1 { font-size: clamp(2.7rem, 6vw, 5rem); } .article .lead { font-size: 1.3rem; line-height: 1.45; max-width: 52ch; }
 .cols { display: grid; grid-template-columns: 230px minmax(0, 760px); gap: 40px clamp(40px, 7vw, 110px); padding: 64px var(--side) 110px; } .cols nav ul { position: sticky; top: 30px; display: grid; } .cols nav a { display: block; text-decoration: none; padding: 9px 0; line-height: 1.3; } .cols nav a:hover { text-decoration: underline; }
 .text { display: grid; gap: 58px; } .text > section { min-width: 0; } .text h2 { font-size: 1.95rem; max-width: none; margin-bottom: 16px; } .text h3 { margin: 30px 0 8px; } .text p + p, .text .scroll + p, .text p + .scroll, .text ul + p, .text ol + p { margin-top: 16px; } .text ul, .text ol { padding-left: 1.3em; display: grid; gap: 10px; } .text ul { list-style: disc; } .text ol { list-style: decimal; } .text .scroll { margin-top: 18px; } .text th, .text td { padding: 13px 22px 13px 0; } code { font: 600 .92em/1.4 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.menu { display: none; }
+@media (max-width: 900px) { .bar { gap: 22px; } .bar > .links { flex-wrap: nowrap; gap: 20px; white-space: nowrap; } .bar > .cta { white-space: nowrap; } }
+@media (max-width: 750px) {
+  .bar { position: sticky; top: 0; z-index: 8; padding-block: 8px; min-height: 64px; justify-content: space-between; } .bar > .links, .bar > .cta { display: none; } .logo { font-size: 1.6rem; }
+  .menu { display: block; } .menu summary { list-style: none; display: grid; place-items: center; min-height: 48px; padding: 0 18px; font-size: 1.05rem; border-radius: var(--round); background: #ffffff1f; } .menu summary::-webkit-details-marker { display: none; } .menu[open] summary { background: #fff; color: var(--ink); }
+  .menu > div { position: absolute; inset: 100% 0 auto; display: grid; padding: 4px var(--side) 24px; background: var(--brand); box-shadow: 0 18px 24px -10px #0008; } .menu a:not(.cta) { padding: 14px 0; font-size: 1.2rem; font-weight: 700; text-decoration: none; border-bottom: 1px solid #ffffff2e; } .menu .cta { margin-top: 20px; }
+  #main > section { padding-block: 56px; } .scroll { margin-top: 26px; } .cols nav a, .foot .links a { padding: 11px 0; }
+  .article > header { padding-block: 30px 36px; gap: 12px; } .article h1 { font-size: 2.4rem; } .article .lead { font-size: 1.15rem; } .cols { padding-bottom: 64px; } .text { gap: 44px; }
+}
 @media (max-width: 860px) {
-  .bar { flex-wrap: wrap; padding-block: 12px; gap: 0 18px; } .bar .cta { display: none; } .bar .links { order: 3; width: 100%; margin: 0; gap: 0 22px; } .logo { font-size: 1.6rem; }
   .cols { grid-template-columns: minmax(0, 1fr); padding-top: 34px; } .cols nav { border-bottom: 2px solid var(--line); padding-bottom: 20px; }
   #main > .last { grid-template-columns: 1fr; gap: 24px; } .last .cta { width: 100%; }
   .vs, .vs tbody, .vs tr, .vs th, .vs td, .costs, .costs tbody, .costs tr, .costs th, .costs td { display: block; width: auto !important; } .vs thead, .costs thead { position: absolute; clip-path: inset(50%); } .vs tr, .costs tr { padding: 22px 0; border-bottom: 2px solid var(--line); } .vs th, .vs td, .costs th, .costs td { border: 0; padding: 0 0 8px; } .vs tbody th, .costs tbody th { font-size: 1.35rem; } .vs td::before { content: attr(data-label) ": "; font-weight: 800; color: var(--ink); } .vs td:last-child { padding: 12px 16px; border-radius: var(--round); margin-top: 6px; } .vs td:last-child::before { color: inherit; } .costs td:last-child::before { content: "The catch: "; font-weight: 800; }
@@ -71,4 +79,8 @@ footer { background: var(--deep); color: #fff; padding: 48px var(--side); } .foo
 }
 @media (max-width: 860px) {
   .cord { margin-right: -40px; } .house { --wall: 8px; margin: 26px 34px 0 8px; height: 520px; gap: 7px; padding: 0 8px 8px; } .control { margin: 0 -16px; } .control .beam { margin: 0 16px; } .beam { padding: 0 7px; font-size: 1rem; } .moon { display: none; } .steps, .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (max-width: 750px) {
+  .say { padding-top: 22px; gap: 14px; } .say h1 { font-size: clamp(2.5rem, 12.5vw, 3.3rem); } .say .lead { font-size: 1.13rem; } .say .cta { width: 100%; } .say .act { display: grid; } .hint { min-height: 0; } .house { margin-top: 14px; }
+  .note { margin: 44px 0 36px; padding: 22px; } .steps { gap: 26px; margin-top: 30px; } .steps li { display: grid; grid-template-columns: 48px 1fr; } .steps li::before { grid-row: span 2; font-size: 2.6rem; }
 }
