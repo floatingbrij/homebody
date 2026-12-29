@@ -26,6 +26,6 @@ Things people touch run on springs (`motion.js`), so they can be interrupted at 
 | Secondary action | The record spins and the cat's tail moves in the open room |
 | Solid drawing | Ceilings cast shadows, and the card and button have an edge |
 | Frequency of use | The spark and stagger play once per room, then get out of the way |
-| Peak-end rule | A fully lit house is the high point, and a porch light ends the page |
+| Peak-end rule | A fully lit house is the high point, and a door that lights up ends the page |
 
-The National Park typeface is under the SIL Open Font License, in `fonts/`.
+Bricolage Grotesque is in `fonts/` under the SIL Open Font License. The logo is the letter h drawn as a house: the stem is the chimney and the arch is a lit front door. Files are in `brand/`.

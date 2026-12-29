@@ -112,6 +112,6 @@ for (const room of rooms) {
 const steps = document.querySelector('.steps');
 steps.classList.add('waiting');
 onArrive(steps, () => { steps.classList.remove('waiting'); [...steps.children].forEach((n, i) => play(n, [{ opacity: 0, translate: '-18px 0' }, { opacity: 1, translate: '0 0' }], { duration: 380, delay: i * 90, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' })); }, 0.25);
-onArrive($('end'), () => $('end').classList.add('home'), 0.5);
+onArrive(document.querySelector('.last'), () => document.querySelector('.last').classList.add('lit'), 0.5);
 
 setTimeout(() => { if (!current) open(rooms[2]); }, 250);

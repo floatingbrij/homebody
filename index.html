@@ -3,66 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Homebody: a home server without the terminal</title>
-<meta name="description" content="Homebody sets up a home server for films, photos, music, smart home and private AI. You answer a few questions and it installs the apps.">
-<meta property="og:title" content="Homebody">
-<meta property="og:description" content="A home server for people who have never opened a terminal.">
+<title>Homebody: a home server on the computer you own</title>
+<meta name="description" content="Homebody sets up films, photos, music, smart home and private AI on the computer you already own. No terminal needed.">
+<meta property="og:title" content="Homebody: a home server on the computer you own">
+<meta property="og:description" content="Homebody sets up films, photos, music, smart home and private AI on the computer you already own. No terminal needed.">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://homebody.floatingbrij.com/">
+<meta property="og:image" content="https://homebody.floatingbrij.com/brand/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://homebody.floatingbrij.com/">
-<meta name="theme-color" content="#0f2a3d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3L31 16H27V29H5V16H1Z' fill='%23c2553c'/%3E%3Crect x='11' y='15' width='10' height='10' fill='%23ffc94d'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/park-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<meta name="theme-color" content="#10273b">
+<link rel="icon" href="/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/icon-180.png">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
 </head>
-<body>
-<a class="skip" href="#costs">Skip the house</a>
+<body class="front">
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="bar" aria-label="Main"><a class="home" href="/"><span class="logo"><svg viewBox="8 4 50 56" aria-hidden="true"><path d="M8 4H21V20.5L35 9L58 28V60H8Z" fill="currentColor"/><path class="door" d="M23 60V43A10 10 0 0 1 43 43V60Z" fill="#ffc23d"/></svg><span aria-hidden="true">omebody</span><span class="sr">Homebody</span></span></a><div class="links"><a href="/#how">How it works</a><a href="/#costs">The apps</a><a href="/docs/">Docs</a></div><a class="cta small" href="mailto:brijesharun@gmail.com?subject=Homebody%20early%20access">Get early access</a></nav>
 <header class="scene-wrap">
   <div class="dawn" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
   <div class="hero">
     <div class="say">
-      <h1>Homebody</h1>
-      <p class="lead">A home server for people who have never opened a terminal.</p>
-      <p>Answer a few plain questions, and it installs apps for your films, photos, music, smart home and AI on a computer you already own.</p>
+      <h1>Films, photos and AI, all at home</h1>
+      <p class="lead">Homebody turns the computer you already own into a home server. Answer a few plain questions and it sets up the apps.</p>
+      <div class="act"><a class="cta" data-press href="mailto:brijesharun@gmail.com?subject=Homebody%20early%20access">Get early access</a></div>
       <p class="hint" id="hint">Press a room to see what goes in it, or pull the cord for every light.</p>
     </div>
     <div class="house" id="house"><button type="button" class="cord" id="cord" aria-label="Turn every light on" aria-pressed="false"><svg viewBox="0 0 52 200" aria-hidden="true"><path class="string" d="M26 0V130" stroke="#f1e3c6" stroke-width="3"/><g class="knob"><path d="M26 126v10" stroke="#f1e3c6" stroke-width="3"/><path d="M17 138q9-7 18 0l4 32q-13 8-26 0z" fill="#ffc94d"/><path d="M20 141l-3 27" stroke="#ffeab5" stroke-width="3" stroke-linecap="round"/><path d="M13 170q13 8 26 0l-1-8q-12 7-24 0z" fill="#d99a22"/></g></svg></button></div>
     <section class="note" id="note" aria-live="polite" aria-label="About this room"><noscript><h2>17 apps in seven rooms</h2><p>Films, photos, music, private AI, smart home, monitoring and library tools.</p></noscript></section>
   </div>
 </header>
-<main class="ground">
-  <section id="costs">
-    <h2>What it replaces, and what that costs</h2>
-    <p class="under">These are the apps Homebody suggests first. Each one is free, and each has a drawback you should know about.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table>
-      <thead><tr><th scope="col">If you use</th><th scope="col">You could run</th><th scope="col">The catch</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Netflix</th><td><b>Jellyfin</b>, with your own films</td><td>Some TVs have no Jellyfin app.</td></tr>
-        <tr><th scope="row">Google Photos</th><td><b>Immich</b>, which backs up your phone</td><td>If the computer breaks, its photos are gone. Keep a second copy.</td></tr>
-        <tr><th scope="row">Spotify</th><td><b>Navidrome</b>, with music you own</td><td>Some of the phone apps for it cost a few dollars.</td></tr>
-        <tr><th scope="row">ChatGPT</th><td><b>Open WebUI</b>, which keeps chats at home</td><td>The models are less clever, and slow without a good graphics card.</td></tr>
-        <tr><th scope="row">An app per gadget</th><td><b>Home Assistant</b>, for all of them</td><td>Expect to spend an evening getting to know it.</td></tr>
-      </tbody>
-    </table></div>
-  </section>
-  <section>
-    <h2>How setup goes</h2>
-    <ol class="steps">
-      <li><h3>Say what you want</h3><p>Pick films, photos, music, AI or smart home. Homebody asks where you'll use them and compares the options, including the paid ones.</p></li>
-      <li><h3>Let it install</h3><p>It downloads the apps and starts them. On Windows it can also set up Docker, the free tool that runs them.</p></li>
-      <li><h3>Follow the last steps</h3><p>It tells you what to press inside each app, one step at a time, until the first film plays or the first photo is backed up.</p></li>
-    </ol>
-    <p class="after">Homebody writes a standard Docker Compose file. If you remove Homebody, your apps keep working.</p>
-  </section>
-  <section class="now">
-    <div><h2>Where it is now</h2><p class="under">Version 0.1, still in development. There is no public download yet.</p></div>
-    <dl>
-      <div><dt>Linux</dt><dd>All 17 apps install on a fresh machine in the automatic tests.</dd></div>
-      <div><dt>Windows</dt><dd>Jellyfin, Open WebUI and qBittorrent have been installed on a real PC.</dd></div>
-      <div><dt>Mac</dt><dd>Installing apps is untested.</dd></div>
-    </dl>
-  </section>
-  <footer id="end"><svg class="porch" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 6L116 54H104V104H16V54H4Z" fill="#c2553c"/><path d="M60 24L94 53V104H26V53Z" fill="#f1e3c6"/><rect x="46" y="60" width="28" height="44" fill="#1f6f7a"/><rect class="pane" x="51" y="66" width="18" height="14" fill="#ffc94d"/><circle class="halo" cx="60" cy="73" r="34" fill="#ffc94d"/></svg><p>Made by <a href="https://floatingbrij.com">Brijesharun Gurumurthy</a>, who runs the same apps at home.</p><a class="mail" data-press href="mailto:brijesharun@gmail.com?subject=Homebody">Email me about Homebody</a></footer>
+<main id="main">
+<section class="day" id="how">
+  <h2>No terminal, no spare machine</h2>
+  <ol class="steps">
+    <li><h3>Say what you want</h3><p>Films, photos, music, AI or smart home. Homebody asks where you will use them and compares the options, including paid ones.</p></li>
+    <li><h3>Let it install</h3><p>It downloads the apps and starts them. On Windows it also sets up everything they need underneath.</p></li>
+    <li><h3>Follow the last steps</h3><p>It tells you what to press inside each app until the first film plays or the first photo is backed up.</p></li>
+  </ol>
+</section>
+<section class="dusk" id="costs">
+  <h2>It tells you the catch before you install</h2>
+  <p class="under">These are the apps Homebody suggests first. All are free to use, and each has a drawback you should know about.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="If you use table"><table class="costs"><thead><tr><th scope="col">If you use</th><th scope="col">You could run</th><th scope="col">The catch</th></tr></thead><tbody><tr><th scope="row">Netflix</th><td data-label="You could run"><b>Jellyfin</b>, with your own films</td><td data-label="The catch">Some TVs have no Jellyfin app.</td></tr><tr><th scope="row">Google Photos</th><td data-label="You could run"><b>Immich</b>, which backs up your phone</td><td data-label="The catch">If the computer breaks, its photos are gone. Keep a second copy.</td></tr><tr><th scope="row">Spotify</th><td data-label="You could run"><b>Navidrome</b>, with music you own</td><td data-label="The catch">Some of the phone apps for it cost a few dollars.</td></tr><tr><th scope="row">ChatGPT</th><td data-label="You could run"><b>Open WebUI</b>, which keeps chats at home</td><td data-label="The catch">The models are less clever, and slow without a good graphics card.</td></tr><tr><th scope="row">An app per gadget</th><td data-label="You could run"><b>Home Assistant</b>, for all of them</td><td data-label="The catch">Expect to spend an evening getting to know it.</td></tr></tbody></table></div>
+</section>
+<section class="day" id="compare">
+  <h2>Three ways to run a home server</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label=" table"><table class="vs"><thead><tr><th scope="col"></th><th scope="col">A home server system</th><th scope="col">Setting it up by hand</th><th scope="col">Homebody</th></tr></thead><tbody><tr><th scope="row">The computer</th><td data-label="A home server system">Best on a machine of its own</td><td data-label="Setting it up by hand">Any</td><td data-label="Homebody">The one you use now</td></tr><tr><th scope="row">How you start</th><td data-label="A home server system">Install an operating system</td><td data-label="Setting it up by hand">Learn Docker and the command line</td><td data-label="Homebody">Open a program and answer questions</td></tr><tr><th scope="row">Choosing apps</th><td data-label="A home server system">Browse an app store</td><td data-label="Setting it up by hand">Read forums</td><td data-label="Homebody">Say what you want to do</td></tr><tr><th scope="row">If you stop using it</th><td data-label="A home server system">Move your apps elsewhere</td><td data-label="Setting it up by hand">Nothing changes</td><td data-label="Homebody">Your apps keep running</td></tr></tbody></table></div>
+</section>
+<section class="day split">
+  <div><h2>Yours stays yours</h2></div>
+  <ul class="facts"><li><h3>No account</h3><p>Homebody has no sign-up, no adverts and no tracking.</p></li><li><h3>Closed by default</h3><p>New apps open only on this computer until you choose to share them on your Wi-Fi.</p></li><li><h3>Ordinary files</h3><p>Your films, music and photos stay in a normal folder. Homebody never deletes what is in it.</p></li></ul>
+</section>
+<section class="day" id="questions"><h2>Questions</h2>
+<div class="faq"><details><summary>Can I download it now?</summary><p>Not yet. Version 0.1 is being tested before a public release. <a href="mailto:brijesharun@gmail.com?subject=Homebody%20early%20access">Email for early access</a> and say which computer you have.</p></details><details><summary>What computer do I need?</summary><p>A Windows 10 or 11 PC is the main one Homebody is made for. It also runs on Linux. A Mac version opens, but installing apps on a Mac is untested. 8 GB of memory is enough to start, and local AI wants more, plus a good graphics card.</p></details><details><summary>Does the computer have to stay on?</summary><p>Yes, whenever you want to use the apps. If it sleeps, they stop until it wakes.</p></details><details><summary>Does it come with films or music?</summary><p>No. You bring films, shows and music that you have the right to use. Homebody only sets up the apps that play and organise them.</p></details><details><summary>Can I use it away from home?</summary><p>Some apps can do that with one more step, and Homebody tells you what it is and what it costs. It never opens your home to the internet by itself.</p></details><details><summary>What will Homebody cost?</summary><p>There is no price yet. The apps it suggests first are free. Plex and Emby have paid parts, and Homebody shows those before you choose.</p></details></div></section>
+<section class="last"><svg class="porch" viewBox="8 4 50 56" aria-hidden="true"><path d="M8 4H21V20.5L35 9L58 28V60H8Z" fill="currentColor"/><path class="door" d="M23 60V43A10 10 0 0 1 43 43V60Z" fill="#ffc23d"/><circle class="halo" cx="33" cy="48" r="21" fill="#ffc23d"/></svg><div><h2>Try it at your place</h2><p>Tell us which computer you have and what you want on it.</p></div><a class="cta" data-press href="mailto:brijesharun@gmail.com?subject=Homebody%20early%20access">Get early access</a></section>
 </main>
+<footer id="end"><div class="foot"><a class="home" href="/"><span class="logo"><svg viewBox="8 4 50 56" aria-hidden="true"><path d="M8 4H21V20.5L35 9L58 28V60H8Z" fill="currentColor"/><path class="door" d="M23 60V43A10 10 0 0 1 43 43V60Z" fill="#ffc23d"/></svg><span aria-hidden="true">omebody</span><span class="sr">Homebody</span></span></a><div class="links"><a href="/docs/">Docs</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:brijesharun@gmail.com?subject=Homebody">Contact</a></div><p>Homebody is an independent product. The apps it installs belong to their own projects, and their names are trademarks of their owners. None of them makes, sponsors or endorses Homebody.</p><p>© 2026 Brijesharun Gurumurthy</p></div></footer>
 </body>
 </html>
